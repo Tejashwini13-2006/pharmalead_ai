@@ -28,6 +28,7 @@ const globalForDb = globalThis as unknown as {
 
 export function resolveDatabasePath(): string {
   if (process.env.DATABASE_PATH) return process.env.DATABASE_PATH
+  if (process.env.VERCEL) return path.join('/tmp', 'pharmalead.db')
   return path.join(process.cwd(), 'data', 'pharmalead.db')
 }
 
